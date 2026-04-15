@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Heritage EPK Band
 
-## Getting Started
+EPK website untuk band fiksi **The Midnight Echoes** dengan nuansa vintage dan elegan.
 
-First, run the development server:
+## Tentang Website
+
+Aplikasi ini dibangun menggunakan Next.js 16, React 19, dan Tailwind CSS v4. Tema utama adalah band promo dengan gaya heritage:
+
+- Hero section dengan branding retro dan foto utama
+- Biografi band
+- Discography interaktif dengan audio play/pause
+- Press kit download assets
+- Sumber data terpusat di `src/lib/data.tsx`
+
+## Fitur Utama
+
+- Halaman modern One Page Band EPK
+- Data band, tracks, assets, video, dan review dikelola di satu file
+- Custom audio hook `useAudio` untuk kontrol play/pause
+- Downloads press kit langsung dari halaman
+- Font Google melalui `next/font`
+
+## Cara Menjalankan
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Jalankan server development:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Buka browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur Proyek
 
-## Learn More
+- `app/` – layout dan halaman Next.js
+- `src/components/` – komponen UI seperti `Hero`, `Discography`, `PressKit`, dan `Biography`
+- `src/lib/data.tsx` – data konten band terpusat
+- `src/hook/UseAudio.tsx` – custom hook audio player
+- `src/types/Index.tsx` – definisi tipe TypeScript
 
-To learn more about Next.js, take a look at the following resources:
+## Catatan Aset
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pastikan semua file aset yang dirujuk ada di folder `public/assets/`, contohnya:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/assets/images/band-hero.jpg`
+- `/assets/audio/track1.mp3`
+- `/assets/presskit/technical-rider.pdf`
 
-## Deploy on Vercel
+## Pengembangan Selanjutnya
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Untuk menambah konten baru, cukup update `src/lib/data.tsx`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- tambahkan track baru di `tracks`
+- tambahkan asset baru di `assets`
+- tambahkan review baru di `reviews`
+- ubah `videoUrl` atau `socials`
+
+Selamat mengembangkan website EPK band Anda!
