@@ -17,8 +17,47 @@ const fontBody = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Band EPK - The Heritage Concept",
-  description: "Electronic Press Kit dengan nuansa vintage klasik",
+  title: "The Midnight Echoes — Heritage Band EPK",
+  description:
+    "Electronic Press Kit untuk band vintage rock The Midnight Echoes — temukan musik, biografi, discography, dan press kit resmi.",
+  icons: {
+    icon: "/assets/images/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
+  keywords: [
+    "band EPK",
+    "press kit",
+    "electronic press kit",
+    "vintage rock",
+    "heritage band",
+    "The Midnight Echoes",
+    "music promotion",
+  ],
+  authors: [{ name: "The Midnight Echoes" }],
+  openGraph: {
+    title: "The Midnight Echoes — Heritage Band EPK",
+    description:
+      "Electronic Press Kit untuk band vintage rock The Midnight Echoes — temukan musik, biografi, discography, dan press kit resmi.",
+    type: "website",
+    siteName: "The Midnight Echoes",
+    locale: "id_ID",
+    images: [
+      {
+        url: "/assets/images/band-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Midnight Echoes Heritage Band",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Midnight Echoes — Heritage Band EPK",
+    description:
+      "Electronic Press Kit untuk band vintage rock The Midnight Echoes — temukan musik, biografi, discography, dan press kit resmi.",
+    images: ["/assets/images/band-hero.jpg"],
+  },
 };
 
 export default function RootLayout({

@@ -4,21 +4,25 @@ EPK website untuk band fiksi **The Midnight Echoes** dengan nuansa vintage dan e
 
 ## Tentang Website
 
-Aplikasi ini dibangun menggunakan Next.js 16, React 19, dan Tailwind CSS v4. Tema utama adalah band promo dengan gaya heritage:
+Aplikasi ini dikembangkan sebagai Electronic Press Kit (EPK) untuk band fiksi dengan konsep heritage dan visual retro.
 
-- Hero section dengan branding retro dan foto utama
-- Biografi band
-- Discography interaktif dengan audio play/pause
-- Press kit download assets
-- Sumber data terpusat di `src/lib/data.tsx`
+Website menampilkan:
+
+- Hero section dengan branding band dan foto utama
+- Bagian biografi band dengan tone klasik
+- Discography interaktif lengkap dengan tombol play/pause audio
+- Section Press Kit dengan asset downloadable
+- Struktur data terpusat yang memudahkan pembaruan konten
+- Metadata SEO untuk preview sosial dan pencarian
 
 ## Fitur Utama
 
-- Halaman modern One Page Band EPK
-- Data band, tracks, assets, video, dan review dikelola di satu file
-- Custom audio hook `useAudio` untuk kontrol play/pause
-- Downloads press kit langsung dari halaman
-- Font Google melalui `next/font`
+- Next.js 16 dengan App Router
+- React 19 dan Tailwind CSS v4
+- Data konten dikelola di `src/lib/data.tsx`
+- Custom hook `useAudio` untuk kontrol audio
+- Mode download press kit via link asset
+- Metadata SEO di `app/layout.tsx` untuk Open Graph dan Twitter Cards
 
 ## Cara Menjalankan
 
@@ -28,7 +32,7 @@ Aplikasi ini dibangun menggunakan Next.js 16, React 19, dan Tailwind CSS v4. Tem
 npm install
 ```
 
-2. Jalankan server development:
+2. Jalankan development server:
 
 ```bash
 npm run dev
@@ -42,27 +46,33 @@ http://localhost:3000
 
 ## Struktur Proyek
 
-- `app/` – layout dan halaman Next.js
-- `src/components/` – komponen UI seperti `Hero`, `Discography`, `PressKit`, dan `Biography`
-- `src/lib/data.tsx` – data konten band terpusat
-- `src/hook/UseAudio.tsx` – custom hook audio player
-- `src/types/Index.tsx` – definisi tipe TypeScript
+- `app/` — layout, metadata, dan halaman utama
+- `app/globals.css` — gaya global Tailwind dan custom
+- `src/components/` — komponen UI utama seperti `Hero`, `Discography`, `PressKit`, dan `Biography`
+- `src/lib/data.tsx` — data band, tracks, assets, review, dan socials
+- `src/hook/UseAudio.tsx` — custom audio hook
+- `src/types/Index.tsx` — tipe TypeScript untuk model data
 
 ## Catatan Aset
 
-Pastikan semua file aset yang dirujuk ada di folder `public/assets/`, contohnya:
+Pastikan file aset yang dirujuk tersedia di folder `public/assets/`, contohnya:
 
 - `/assets/images/band-hero.jpg`
+- `/assets/images/paper-texture.jpg`
 - `/assets/audio/track1.mp3`
 - `/assets/presskit/technical-rider.pdf`
 
-## Pengembangan Selanjutnya
+## Tips Pengembangan
 
-Untuk menambah konten baru, cukup update `src/lib/data.tsx`:
+Untuk menambah konten baru, update `src/lib/data.tsx`:
 
-- tambahkan track baru di `tracks`
-- tambahkan asset baru di `assets`
-- tambahkan review baru di `reviews`
+- tambahkan lagu pada `tracks`
+- tambahkan file download pada `assets`
+- tambahkan review pada `reviews`
 - ubah `videoUrl` atau `socials`
 
-Selamat mengembangkan website EPK band Anda!
+Jika ingin menambah bahasa atau halaman statis baru, buat komponen baru di `src/components` dan panggil di `app/page.tsx`.
+
+## Status Proyek
+
+Website ini sudah siap sebagai prototype EPK dengan fitur audio dasar, press kit download, dan SEO metadata. Untuk versi produksi, pastikan semua asset lengkap dan link download mengarah ke file nyata.
